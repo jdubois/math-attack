@@ -143,6 +143,14 @@ export function toggleLang() {
 
 export const TRANSLATIONS = {
   fr: {
+    touchControls: 'Commandes tactiles',
+    touchPlayer: 'J{id} : {name}',
+    touchLeft: 'Gauche',
+    touchRight: 'Droite',
+    touchJump: 'Sauter',
+    touchUndo: 'Annuler',
+    touchRestart: 'Rejouer',
+    touchMenu: 'Menu',
     analyticsSettings: 'Cookies [C]',
     analyticsTitle: 'Parents : statistiques facultatives',
     analyticsDescription: "Avec votre accord, Google Analytics utilise des cookies pour mesurer les visites, les débuts et fins de niveau, les redémarrages et les retours au menu. Aucun nom ni détail des calculs n'est envoyé. Les fonctions publicitaires sont désactivées. Votre choix est partagé avec le site de Julien sur la même origine. Vous pouvez refuser ou retirer votre accord via Cookies, en bas à gauche de l'accueil. Le jeu reste identique.",
@@ -205,6 +213,14 @@ export const TRANSLATIONS = {
     menuBtn: '☰ MENU [ESC]'
   },
   en: {
+    touchControls: 'Touch controls',
+    touchPlayer: 'P{id}: {name}',
+    touchLeft: 'Move left',
+    touchRight: 'Move right',
+    touchJump: 'Jump',
+    touchUndo: 'Undo',
+    touchRestart: 'Restart',
+    touchMenu: 'Menu',
     analyticsSettings: 'Cookies [C]',
     analyticsTitle: 'For parents: optional analytics',
     analyticsDescription: "With your permission, Google Analytics uses cookies to measure visits, level starts and completions, restarts, and returns to the menu. No names or calculation details are sent. Advertising features are disabled. Your choice is shared with Julien's website on the same origin. You can decline or withdraw consent via Cookies at the bottom-left of the welcome screen. The game stays the same.",
