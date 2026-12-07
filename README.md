@@ -17,6 +17,7 @@ A fast-paced, cute 1-to-2 player Mario-style arcade math platformer for kids, bu
 ### Controls (Universal AZERTY + QWERTY Support & Double Jump!)
 - **Player 1 (Default: Ben)**: Arrow keys (`←` / `→` to move, `↑` to jump, plus `Space` in 1P mode — **press Jump 2× for a Double Jump!**).
 - **Player 2 (Default: Alice)**: Works simultaneously on **AZERTY (`Q`, `D`, `Z`)** and **QWERTY/QWERTZ (`A`, `D`, `W`)** (**2× Jump for Double Jump!**).
+- **Phones & tablets**: Touch controls appear below the arena during a stage. Hold `←` or `→` to move and tap `↑` to jump; release and tap again to double-jump while moving. Two-player modes have independent, named controls for both players. Touch-sized Undo, Restart, and Menu buttons are also available. Landscape is recommended; portrait is supported. Keyboard controls remain available on touch devices.
 - **Shortcuts**: `S` to swap Ben & Alice between P1/P2, `K` to open the 20 Skins Gallery, `L` to switch language (`FR`/`EN`), `U` to undo, `R` to restart stage, `M` to mute/unmute music, `ESC` for Main Menu.
 
 ## Quick Start

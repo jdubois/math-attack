@@ -1,0 +1,83 @@
+.touch-controls {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 960px;
+  padding: 4px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  color: #e2e8f0;
+  background: #0f172a;
+}
+
+.touch-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.touch-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #64748b;
+  border-radius: 10px;
+  padding: 4px 8px;
+  background: #1e293b;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.touch-controls button:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 2px;
+}
+
+.touch-controls button:active,
+.touch-controls button.is-held {
+  background: #334155;
+  border-color: #fde047;
+}
+
+.touch-players {
+  display: flex;
+  gap: 12px;
+}
+
+.touch-player {
+  flex: 1;
+  min-width: 0;
+}
+
+.touch-player-name {
+  margin-bottom: 4px;
+  color: #bae6fd;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.touch-player:nth-child(2) .touch-player-name {
+  color: #f9a8d4;
+}
+
+.touch-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(44px, 1fr));
+  gap: 4px;
+}
+
+.touch-buttons button {
+  min-height: 56px;
+  font-size: 28px;
+}
+
+.touch-single .touch-buttons {
+  grid-template-columns: 64px 64px 1fr;
+  gap: 8px;
+}
+
+.touch-single .touch-jump {
+  justify-self: end;
+  width: 80px;
+}

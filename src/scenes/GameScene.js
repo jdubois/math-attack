@@ -11,6 +11,7 @@ import {
 } from '../i18n/i18n.js';
 import { getSkinTextureKey } from '../skins/SkinsManager.js';
 import { trackLevelEvent } from '../analytics/analytics.js';
+import { supportsTouch, TouchControls } from '../input/TouchControls.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -723,6 +724,23 @@ export class GameScene extends Phaser.Scene {
   }
 
   _setupControls() {
+    this.touchControls = null;
+    if (supportsTouch()) {
+      this.touchControls = new TouchControls({
+        mode: this.gameMode,
+        onResize: () => {
+          this.scale.getParentBounds();
+          this.scale.refresh();
+        },
+        onMenu: () => this._exitToMenu(),
+        onRestart: () => this._restartLevel(),
+        onUndo: () => this._triggerQuickUndo()
+      });
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+        this.touchControls.destroy();
+        this.touchControls = null;
+      });
+    }
     this.input.keyboard.removeAllListeners();
     this.input.keyboard.removeAllKeys(true);
     this.p2JumpQueued = false;
@@ -1517,6 +1535,7 @@ export class GameScene extends Phaser.Scene {
 
     const p2LeftDown = this.keys.p2LeftQ.isDown || this.keys.p2LeftA.isDown;
     const p2RightDown = this.keys.p2Right.isDown;
+    const touchInputs = this.touchControls?.readFrame();
 
     // Update players movement & jumping
     this.players.forEach((player) => {
@@ -1544,6 +1563,10 @@ export class GameScene extends Phaser.Scene {
         moveRight = p2RightDown;
         jumpJustPressed = p2JumpTriggered;
       }
+      const touch = touchInputs?.[pData.id - 1];
+      moveLeft ||= touch?.left;
+      moveRight ||= touch?.right;
+      jumpJustPressed ||= touch?.jump;
 
       const speed = 250;
       const walkToggle = Math.floor(time / 130) % 2 === 1;
